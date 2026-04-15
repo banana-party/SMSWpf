@@ -1,0 +1,56 @@
+﻿<Window x:Class="SMSWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SMSWpf"
+        xmlns:viewModels="clr-namespace:SMSWpf.ViewModels"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+
+    <Window.DataContext>
+        <viewModels:MainWindowViewModel/>
+    </Window.DataContext>
+
+    <DockPanel Margin="10">
+        <DataGrid ItemsSource="{Binding Variables}" 
+                  AutoGenerateColumns="False" 
+                  CanUserAddRows="False"
+                  GridLinesVisibility="All"
+                  HeadersVisibility="Column"
+                  BorderThickness="1"
+                  BorderBrush="#DDD">
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="Поле" 
+                                    Binding="{Binding Name}" 
+                                    IsReadOnly="True" 
+                                    Width="150" />
+
+                <DataGridTextColumn Header="Значение" 
+                                    Binding="{Binding Value, UpdateSourceTrigger=LostFocus}" 
+                                    Width="*">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap" />
+                            <Setter Property="Padding" Value="5,2" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Комментарий" 
+                     Binding="{Binding Comment, UpdateSourceTrigger=LostFocus}" 
+                     Width="*">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontStyle" Value="Italic" />
+                            <Setter Property="Foreground" Value="DimGray" />
+                            <Setter Property="Padding" Value="5,2" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
